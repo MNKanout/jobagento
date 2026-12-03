@@ -1,0 +1,108 @@
+{
+  "mcpServers": {
+    "jobagento": {
+      "url": "https://mcp.jobagento.com/mcp",
+      "tools": {
+        "log_event": { "eager": true },
+        "get_rules": { "eager": true },
+        "get_source_cv": { "eager": true },
+        "get_job": { "eager": true },
+        "get_cv_template": { "eager": true },
+        "stage_cv_template": { "eager": true },
+        "get_cv_base": { "eager": true },
+        "get_drafts": { "eager": true },
+        "save_cv": { "eager": true },
+        "get_example_letters": { "eager": true },
+        "save_letter": { "eager": true },
+        "save_scores": { "eager": true },
+        "get_build_evidence": { "eager": true },
+        "save_qa_result": { "eager": true },
+        "get_run": { "eager": true },
+        "list_runs": { "eager": true },
+        "search_jobs": { "eager": true },
+        "end_run": { "eager": true },
+        "script_token": { "eager": true },
+        "get_settings": { "eager": true },
+        "get_attempt": { "eager": true },
+        "save_attempt": { "eager": true },
+        "seen_urls": { "eager": true },
+        "save_source_section": { "eager": true },
+        "save_example_letter": { "eager": true }
+      }
+    },
+    "playwright": {
+      "command": "python3",
+      "args": [
+        "${PLUGIN_ROOT}/scripts/playwright_mcp.py",
+        "--output-dir",
+        "/tmp/playwright-mcp"
+      ]
+    },
+    "finder1": {
+      "command": "python3",
+      "args": [
+        "${PLUGIN_ROOT}/scripts/playwright_mcp.py",
+        "--lane",
+        "finder1",
+        "--headless",
+        "--isolated",
+        "--output-dir",
+        "/tmp/playwright-mcp"
+      ],
+      "disabledTools": [
+        "browser_run_code_unsafe",
+        "browser_file_upload"
+      ]
+    },
+    "finder2": {
+      "command": "python3",
+      "args": [
+        "${PLUGIN_ROOT}/scripts/playwright_mcp.py",
+        "--lane",
+        "finder2",
+        "--headless",
+        "--isolated",
+        "--output-dir",
+        "/tmp/playwright-mcp"
+      ],
+      "disabledTools": [
+        "browser_run_code_unsafe",
+        "browser_file_upload"
+      ]
+    },
+    "finder3": {
+      "command": "python3",
+      "args": [
+        "${PLUGIN_ROOT}/scripts/playwright_mcp.py",
+        "--lane",
+        "finder3",
+        "--headless",
+        "--isolated",
+        "--output-dir",
+        "/tmp/playwright-mcp"
+      ],
+      "disabledTools": [
+        "browser_run_code_unsafe",
+        "browser_file_upload"
+      ]
+    },
+    "print": {
+      "command": "python3",
+      "args": [
+        "${PLUGIN_ROOT}/scripts/playwright_mcp.py",
+        "--lane",
+        "print",
+        "--headless",
+        "--isolated",
+        "--output-dir",
+        "/tmp/playwright-mcp"
+      ],
+      "enabledTools": [
+        "browser_run_code_unsafe"
+      ],
+      "tools": {
+        "browser_run_code_unsafe": { "eager": true }
+      }
+    }
+  }
+}
