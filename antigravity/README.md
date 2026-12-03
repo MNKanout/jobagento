@@ -51,7 +51,7 @@ Then run `/jobagento-setup`. It asks for your CV (a PDF, Word or text file), you
 
 **It never sends an application.** The submitter fills the form in a visible Chrome window and stops before the send button. You check it and press send.
 
-Built files go to `job-app/builds/<role>-<date>/` in the folder you run Antigravity from (set `JOBAPP_HOME` to use another folder). Open `cv.html` in a browser and print it to PDF if you want one.
+Built files go to `jobagento/builds/<role>-<date>/` in the folder you run Antigravity from (set `JOBAPP_HOME` to use another folder). Open `cv.html` in a browser and print it to PDF if you want one.
 
 ## How it fits together
 

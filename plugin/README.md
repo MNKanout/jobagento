@@ -64,7 +64,7 @@ https://mcp.jobagento.com/privacy and `/terms`.
 **It never sends an application.** The submitter fills the form in a visible
 Chrome window and stops before the send button. You check it and press send.
 
-Built files go to `job-app/builds/<role>-<date>/` in the folder you run Claude Code from (set `JOBAPP_HOME` to use another folder). Open `cv.html` in a
+Built files go to `jobagento/builds/<role>-<date>/` in the folder you run Claude Code from (set `JOBAPP_HOME` to use another folder). Open `cv.html` in a
 browser and print it to PDF if you want one.
 
 ## How it fits together
