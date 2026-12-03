@@ -1371,7 +1371,7 @@ def main() -> None:
         return
     job = inputs["job"]
     if not inputs.get("full_name"):
-        fail("profile_missing", "your full name is not set: run /jobagento:setup")
+        fail("profile_missing", "your full name is not set: run /jobagento:setup in Claude Code or /jobagento-setup in Antigravity")
         return
     NAME = inputs["full_name"]
     CONTACT = inputs.get("profile") or {}

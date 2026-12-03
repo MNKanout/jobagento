@@ -1,0 +1,34 @@
+{
+  "jobagento-guards": {
+    "enabled": true,
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "python3 ./hooks/setup_env.py",
+        "timeout": 180
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "invoke_subagent",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ./hooks/require_model.py",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "^(call_mcp_tool|mcp_.*|run_command|write_file|list_resources|read_resource|invoke_subagent|define_subagent|manage_subagents|swarm|run_workflow)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ./hooks/guard_mcp.py",
+            "timeout": 20
+          }
+        ]
+      }
+    ]
+  }
+}

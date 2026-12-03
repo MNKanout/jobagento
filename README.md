@@ -5,6 +5,7 @@
 **A team of AI agents that finds jobs, tailors your CV and cover letter to each one, fact-checks them, and fills in the application form. You press send.**
 
 ![Claude Code](https://img.shields.io/badge/Claude_Code-plugin-D97757?logo=anthropic&logoColor=white)
+![Google Antigravity](https://img.shields.io/badge/Google_Antigravity-plugin-4285F4?logo=google&logoColor=white)
 
 ### [▶ jobagento.com](https://jobagento.com)
 
@@ -14,7 +15,7 @@
 
 ## What it is
 
-JobAgento is a Claude Code plugin. It runs in your own Claude Code, on your own Claude plan, and keeps your data on the hosted JobAgento server behind your login. Watch your agents work in JobAgento HQ, a live 3D office, at [jobagento.com](https://jobagento.com).
+JobAgento is a plugin for Claude Code and Google Antigravity. It runs in your own session, on your own plan, and keeps your data on the hosted JobAgento server behind your login. Watch your agents work in JobAgento HQ, a live 3D office, at [jobagento.com](https://jobagento.com).
 
 | | |
 |---|---|
@@ -26,7 +27,9 @@ JobAgento is a Claude Code plugin. It runs in your own Claude Code, on your own 
 
 ## Get started
 
-You need Claude Code, Python 3.10+, Google Chrome, Node.js and poppler. The plugin checks for them when a session starts.
+You need Claude Code or Google Antigravity, Python 3.10+, Google Chrome, Node.js and poppler. The plugin checks for them when a session starts.
+
+### In Claude Code
 
 1. Add the plugin in Claude Code:
    ```
@@ -38,6 +41,17 @@ You need Claude Code, Python 3.10+, Google Chrome, Node.js and poppler. The plug
 4. Start a run with `/jobagento:find-and-apply`.
 
 Every command is in [the plugin guide](plugin/README.md).
+
+### In Google Antigravity
+
+1. Install the plugin:
+   ```
+   agy plugin install https://github.com/MNKanout/jobagento/tree/main/antigravity
+   ```
+2. Sign in: open **Customizations > Installed > MCP Servers > jobagento > Authenticate** (or run `/mcp` in the `agy` CLI), and enter your email and the code you get.
+3. Run `/jobagento-setup` once, then start a run with `/jobagento-find-and-apply`.
+
+Every command is in [the Antigravity guide](antigravity/README.md).
 
 **Coming from Job Hunt AI?** It's the same plugin under its new name. Run `/plugin uninstall job-hunt-ai`, then follow the steps above.
 

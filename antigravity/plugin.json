@@ -1,0 +1,25 @@
+{
+  "name": "jobagento",
+  "displayName": "JobAgento",
+  "version": "0.7.2",
+  "description": "Finds jobs, tailors your CV and cover letter to each posting, fact-checks every claim, and fills application forms for you to review and send.",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "Run /jobagento-setup to configure my CV, contact details, target job titles, and countries",
+    "Run /jobagento-find-and-apply to find matching jobs, tailor my CV and cover letter, and prepare an application",
+    "Run /jobagento-status to check my JobAgento connection, daily run limits, and setup status"
+  ],
+  "author": {
+    "name": "Nour Kanout",
+    "url": "https://github.com/MNKanout"
+  },
+  "homepage": "https://jobagento.com",
+  "repository": "https://github.com/MNKanout/jobagento",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "keywords": [
+    "jobs",
+    "cv",
+    "cover-letter",
+    "job-application"
+  ]
+}
