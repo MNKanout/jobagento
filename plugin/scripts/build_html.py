@@ -12,14 +12,14 @@ accidentally publish an unapproved document:
     python3 scripts/build_html.py <run_id> <job_id> --pdf --token <token>
     python3 scripts/build_html.py <run_id> <job_id> --discard-pdfs --token <token>
 
-The build directory is job-app/builds in the working folder (JOBAPP_HOME
-overrides job-app), and the name, contact line and photo are the user's own.
+The build directory is jobagento/builds in the working folder (JOBAPP_HOME
+overrides jobagento), and the name, contact line and photo are the user's own.
 
 Printing: Claude Code's sandbox can refuse Chrome started from a script, so
 this script never prints. It names the pages to print and stops with
 `needs_print`; the agent prints them through the Playwright MCP server, which
 runs outside the sandbox, then runs the same command again, which finds the
-PDFs in job-app/.print and measures them.
+PDFs in jobagento/.print and measures them.
 
 --candidate renders the CV + cover letter from the saved drafts, saves the
 photo, measures both exact saved documents' prints, and returns structured
@@ -97,7 +97,7 @@ from pathlib import Path
 import print_script  # beside this file, in scripts/ and plugin/scripts/
 
 TEMPLATES_DIR = Path(__file__).resolve().parent / "templates"
-# Set in main() from the user's job-app folder and build inputs.
+# Set in main() from the user's jobagento folder and build inputs.
 BUILDS_DIR: Path | None = None
 PRINT_CACHE: Path | None = None
 PROFILE_PHOTO: Path | None = None
@@ -1280,10 +1280,10 @@ def _log_published(sb, args, out_dir: Path, cv_path: Path, cl_path: Path, upload
 
 
 def jobapp_home() -> Path:
-    """job-app/ in the folder Claude Code runs in, unless JOBAPP_HOME says
+    """jobagento/ in the folder Claude Code runs in, unless JOBAPP_HOME says
     otherwise. Inside the workspace, so the browser tools (which may only
     touch the workspace) can attach the PDFs printed there."""
-    return Path(os.environ.get("JOBAPP_HOME") or Path.cwd() / "job-app").expanduser().resolve()
+    return Path(os.environ.get("JOBAPP_HOME") or Path.cwd() / "jobagento").expanduser().resolve()
 
 
 def find_build_dir_by_label(run_id: str, job_id: str) -> Path | None:

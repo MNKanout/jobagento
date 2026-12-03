@@ -7,7 +7,7 @@ and having the agent run it with browser_run_code_unsafe. That tool runs any
 JavaScript outside the sandbox, so this hook decides every call to it:
 
 - allow, without asking, a print script exactly as build_html.py writes it:
-  in job-app/.print/, named print-<32 hex>.js, read back by print_script.parse
+  in jobagento/.print/, named print-<32 hex>.js, read back by print_script.parse
   to the very text render() writes, printing only build pages to .print PDFs;
 - deny everything else, so a page the agents read can never get code run.
 
@@ -59,7 +59,7 @@ def parse_call_arguments(raw_args: object) -> tuple[dict | None, str | None]:
 
 
 def validate_print_script(tool_input: object, cwd: Path) -> tuple[bool, str]:
-    """Verify tool_input points only to a valid print script under job-app/.print/."""
+    """Verify tool_input points only to a valid print script under jobagento/.print/."""
     if not isinstance(tool_input, dict):
         return False, "Only the build script's print files may run here."
     if tool_input.get("code"):
@@ -67,8 +67,8 @@ def validate_print_script(tool_input: object, cwd: Path) -> tuple[bool, str]:
     name = tool_input.get("filename")
     if not isinstance(name, str) or not name:
         return False, "Only the build script's print files may run here."
-    # As jobapp_home() in build_html.py: job-app/ in the folder the agent runs in.
-    home = Path(os.environ.get("JOBAPP_HOME") or cwd / "job-app").expanduser().resolve()
+    # As jobapp_home() in build_html.py: jobagento/ in the folder the agent runs in.
+    home = Path(os.environ.get("JOBAPP_HOME") or cwd / "jobagento").expanduser().resolve()
     cache, builds = home / ".print", home / "builds"
     path = (cwd / name).resolve()
     if path.parent != cache or not print_script.NAME_RE.fullmatch(path.name):

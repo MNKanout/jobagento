@@ -13,7 +13,7 @@ The plugin keeps nothing on disk except the HTML it builds. All data (your CV, j
 - Pass `run_id` + `job_id` between agents, never file contents.
 - Never claim an application was sent. Auto-submit is off: the submitter fills the form in a visible browser and stops, and **the user presses send**. Afterwards the user runs `/jobagento:mark-applied <job>`.
 - A new rule is staged with `stage_rule` and does nothing until the user approves it with `/jobagento:review-feedback`.
-- Write files only under the build folder the scripts use (`job-app/builds/` in the working folder) and the run's `tmp_dir`.
+- Write files only under the build folder the scripts use (`jobagento/builds/` in the working folder) and the run's `tmp_dir`.
 
 ---
 
