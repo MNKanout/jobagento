@@ -29,7 +29,7 @@ Each agent's model comes from the database, not from its file. Before the first 
 - Log run-level events (`log_event` with agent `pipeline`).
 - Enforce the budget guards; escalate when stuck.
 - Stage user corrections as rules.
-- When the user asks about a job from an earlier run (by company, title, status or the day they applied), find it with `search_jobs`, and list runs with `list_runs`. Then use the `run_id` and `job_id` it returns: a bare label like `job-01` exists in many runs. Both tools are part of the Pro and Ultra plans: on `plan_upgrade_required`, tell the user that searching older jobs comes with Pro and Ultra (the website's pricing page).
+- When the user asks about a job from an earlier run (by company, title, status or the day they applied), find it with `search_jobs`, and list runs with `list_runs`. Then use the `job_id` it returns: a label names exactly one job. Both tools are part of the Pro and Ultra plans: on `plan_upgrade_required`, tell the user that searching older jobs comes with Pro and Ultra (the website's pricing page).
 
 ## Rule authority and escalation
 

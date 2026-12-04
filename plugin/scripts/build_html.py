@@ -10,7 +10,7 @@ accidentally publish an unapproved document:
     python3 scripts/build_html.py <run_id> <job_id> --candidate [--dry-run] --token <token>
     python3 scripts/build_html.py <run_id> <job_id> --publish --token <token>
     python3 scripts/build_html.py <run_id> <job_id> --pdf --token <token>
-    python3 scripts/build_html.py <run_id> <job_id> --discard-pdfs --token <token>
+    python3 scripts/build_html.py <run_id> <job_uuid | job_id> --discard-pdfs --token <token>
 
 The build directory is jobagento/builds in the working folder (JOBAPP_HOME
 overrides jobagento), and the name, contact line and photo are the user's own.
@@ -53,9 +53,14 @@ database before it uploads them and marks the job built.
 is actually sent. PDFs are never uploaded: the HTML is the stored artifact
 and a PDF can always be printed from it again. --pdf runs the same checks as
 --publish but sends nothing. --discard-pdfs removes the PDFs and their cached
-prints once the application is sent; it works without the server. A
-candidate, a publish, or a refused --pdf also leaves no PDF behind, so a PDF
-on disk always matches approved HTML.
+prints once the application is sent; it works without the server. It finds
+the build by the job's uuid (`jobs.id`, which APPROVAL.json keeps as
+`job_uuid`) when given one in place of the label, and otherwise by the label
+in any run (labels are unique per user; a build in <run_id> is preferred).
+Pass the uuid when you have it: builds made before the labels were renamed
+still carry the old label in APPROVAL.json. A candidate, a publish, or a
+refused --pdf also leaves no PDF behind, so a PDF on disk always matches
+approved HTML.
 
 Hash-determinism note: the Jinja templates under templates/ render no
 timestamps or other run-varying data — output HTML is a pure function of the
@@ -126,6 +131,10 @@ def write_event(sb: Hosted, run_id: str, agent: str, status: str, job: str | Non
 # path separators or traversal sequences — validated before either is used
 # for anything filesystem- or Storage-related.
 ID_PATTERN = re.compile(r'^[A-Za-z0-9_-]+$')
+# A job's uuid (`jobs.id`). --discard-pdfs takes one in place of the label.
+UUID_PATTERN = re.compile(r'^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$')
+# The labels jobs had before readable ones: per run, so they repeat across runs.
+OLD_LABEL_PATTERN = re.compile(r'^job-\d+$')
 # A4 is 297 mm tall. At most 45 mm below the last printed word keeps each
 # CV page and the single cover-letter page reasonably full without filler.
 MAX_BOTTOM_BLANK_MM = 45.0
@@ -411,8 +420,9 @@ def resolve_build_dir(job_id: str, job_uuid: str, slug: str, date_str: str) -> P
     APPROVAL.json from candidate to approved in place, rather than creating
     a sibling directory. A directory is reused only when its own
     APPROVAL.json names this exact job by `job_uuid` (the `jobs.id` FK —
-    stable even if the run-scoped text label `job_id`, e.g. "job-04", is
-    reused for an unrelated job in a later run). A same-day build for a
+    stable where the text label `job_id` is not: labels were renamed once,
+    from the old per-run "job-04" form to the readable per-user form, so a
+    build made before that holds the old label). A same-day build for a
     genuinely different job with the same title still falls back to the
     original job_id-suffixed directory, same as before this feature existed.
     """
@@ -1286,24 +1296,35 @@ def jobapp_home() -> Path:
     return Path(os.environ.get("JOBAPP_HOME") or Path.cwd() / "jobagento").expanduser().resolve()
 
 
+def is_job_uuid(value: str) -> bool:
+    """True for a job's uuid (`jobs.id`, 8-4-4-4-12 hex), never for a label."""
+    return bool(UUID_PATTERN.match(value))
+
+
 def find_build_dir_by_label(run_id: str, job_id: str) -> Path | None:
-    """The newest build directory whose APPROVAL.json names this run and job."""
+    """The newest build directory whose APPROVAL.json names this label, in
+    any run: labels are unique per user, and the queue keeps a job's label
+    when it moves the job to another run. A build in `run_id` wins. An old
+    per-run label ("job-03") repeats across runs, so it only ever matches a
+    build in `run_id`: another run's "job-03" is a different job."""
+    any_run = not OLD_LABEL_PATTERN.match(job_id)
     owned = []
     for approval_path in BUILDS_DIR.glob("*/APPROVAL.json"):
         try:
             data = json.loads(approval_path.read_text(encoding="utf-8"))
         except (OSError, ValueError):
             continue
-        if data.get("run_id") == run_id and data.get("job_id") == job_id:
-            owned.append(approval_path)
-    return max(owned, key=lambda path: path.stat().st_mtime).parent if owned else None
+        same_run = data.get("run_id") == run_id
+        if data.get("job_id") == job_id and (same_run or any_run):
+            owned.append((same_run, approval_path.stat().st_mtime, approval_path))
+    return max(owned)[2].parent if owned else None
 
 
 def main() -> None:
     global BUILDS_DIR, PROFILE_PHOTO, NAME, CONTACT, PRINT_CACHE
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run_id")
-    parser.add_argument("job_id")
+    parser.add_argument("job_id", help="the job's label; --discard-pdfs also takes the job's uuid here")
     parser.add_argument("--candidate", action="store_true",
                          help="render + measure only; nothing published, no completed event")
     parser.add_argument("--publish", action="store_true",
@@ -1312,7 +1333,8 @@ def main() -> None:
                          help="print an already-published build to '<Name> - <Role> - <Company> - CV.pdf' and "
                               "'... - Cover Letter.pdf' locally; nothing sent")
     parser.add_argument("--discard-pdfs", action="store_true",
-                         help="remove this job's local PDFs once the application has been sent")
+                         help="remove this job's local PDFs once the application has been sent; finds the "
+                              "build by the job's uuid, or by its label in any run")
     parser.add_argument("--dry-run", action="store_true",
                          help="(with --candidate only) render to a temp dir; no events, nothing sent")
     parser.add_argument("--token", required=True, help="a job-app script token, from the script_token tool")
@@ -1352,8 +1374,14 @@ def main() -> None:
 
     if args.discard_pdfs:
         # Local only: the PDFs (which carry the CV) must go even when the
-        # server cannot be reached or the subscription has ended.
-        build_dir = find_build_dir_by_label(args.run_id, args.job_id)
+        # server cannot be reached or the subscription has ended. The uuid
+        # also finds builds made before the labels were renamed; a label is
+        # matched in any run, preferring one in run_id (an old "job-03" only
+        # in run_id).
+        if is_job_uuid(args.job_id):
+            build_dir = find_build_dir(args.job_id.lower())
+        else:
+            build_dir = find_build_dir_by_label(args.run_id, args.job_id)
         if build_dir:
             discard_pdfs(build_dir)
             discard_cached_prints(build_dir)

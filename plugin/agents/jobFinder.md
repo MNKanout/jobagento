@@ -63,7 +63,7 @@ Call `get_rules(agent: jobFinder)` and apply every rule in `feedback_md`.
      ```bash
      python3 "${CLAUDE_PLUGIN_ROOT}/scripts/ingest_posting.py" --token <token> --snapshot <tmp_dir>/lane<lane>-p-01_snapshot.yml --meta <tmp_dir>/lane<lane>-p-01_meta.json
      ```
-     It prints one JSON line. `{"status": "ok", "job_id": "job-03", ...}` gives the posting's job label. On `{"status": "failed", ...}`, report that error and stop. Never hand-parse the snapshot.
+     It prints one JSON line. `{"status": "ok", "job_id": "dataviter-forskningsradet-211026", ...}` gives the posting's job label. On `{"status": "failed", ...}`, report that error and stop. Never hand-parse the snapshot.
 6. Return the list. If nothing unseen was found, return an empty list.
 
 ## Rules
@@ -82,7 +82,7 @@ Call `get_rules(agent: jobFinder)` and apply every rule in `feedback_md`.
   "status": "ok|failed",
   "job_found": <bool>,
   "found": <int>,
-  "jobs": [{"run_id": "<run_id>", "job_id": "job-01", "title": "...", "company": "..."}],
+  "jobs": [{"run_id": "<run_id>", "job_id": "dataviter-forskningsradet-211026", "title": "...", "company": "..."}],
   "message": "<when failed or nothing found, why>"
 }
 ```

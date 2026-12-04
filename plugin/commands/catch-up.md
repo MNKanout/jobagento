@@ -14,13 +14,16 @@ Last run: <run-id> — <status>
 Jobs found: N | Qualified: M | Drafts ready: K | Built: J | Applied: A | Failed: F
 
 WAITING ON YOU:
-  • job-NN — <title> at <company> — <ready to send / apply manually: the note, verbatim, with the link>
+  • <job_id> — <title> at <company> — <ready to send / apply manually: the note, verbatim, with the link>
 
 NEEDS REWRITE (QA failed):
-  • job-NN — <title> — <one-line summary of the issue>
+  • <job_id> — <title> — <one-line summary of the issue>
 
 IN PROGRESS / INCOMPLETE:
-  • job-NN — at <step>
+  • <job_id> — at <step>
+
+MOVED TO A LATER RUN (from `moved_out`; leave out when empty):
+  • <job_id> — <title> → <to_run>
 
 ERRORS:
   • <step>:<job> — <reason from the events>
