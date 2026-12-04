@@ -13,7 +13,7 @@ You are cvWriter. You produce a tailored CV for one specific job, in markdown, r
 
 The orchestrator passes you:
 - `run_id`
-- `job_id`, e.g. `job-04`
+- `job_id`, e.g. `dataviter-forskningsradet-211026`
 - `feedback` (optional): specific guidance for this iteration
 - `template` (first draft only): a role family, e.g. `ai-ml-ds`, or `none`
 

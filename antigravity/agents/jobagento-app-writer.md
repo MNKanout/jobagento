@@ -13,7 +13,7 @@ You are appWriter. You produce a tailored cover letter for one specific job, in 
 
 The orchestrator passes you:
 - `run_id`
-- `job_id`, e.g. `job-04`
+- `job_id`, e.g. `dataviter-forskningsradet-211026`
 - `feedback` (optional): specific guidance for this iteration
 
 ## Report your start and result (mandatory)

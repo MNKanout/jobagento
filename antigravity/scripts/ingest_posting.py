@@ -16,8 +16,8 @@ out of the snapshot.
 --meta is a JSON file jobFinder writes beside it, with the fields that need
 judgement (title, company, skills, deadline, etc. — see jobFinder.md). This
 script validates them; it never invents or guesses a value the agent didn't
-provide. `job_id` may be left out: the server gives the posting the run's
-next free label and the result names it.
+provide. It never sends a `job_id` (one in meta.json is ignored): the
+database makes the job's label and the result names it.
 
 The posting goes to the server's save_postings tool, which saves the job and
 records its URL as seen, as the logged-in user.
@@ -129,7 +129,7 @@ def extract_body(snapshot_text: str) -> str:
 REQUIRED_META_FIELDS = ("run_id", "url", "title", "company")
 LIST_META_FIELDS = ("required_skills", "preferred_skills", "languages_required", "languages_preferred")
 OPTIONAL_SCALAR_FIELDS = ("country", "how_to_apply", "years_experience", "education")
-# run_id/job_id end up in other scripts' filesystem paths (build_html.py) and
+# run_id ends up in other scripts' filesystem paths (build_html.py) and
 # Storage object keys — reject anything but a plain token here too, at the
 # point of ingestion.
 ID_PATTERN = re.compile(r'^[A-Za-z0-9_-]+$')
@@ -140,16 +140,12 @@ def validate_meta(meta: dict) -> dict:
     if missing:
         fail("invalid_meta", f"meta.json missing required field(s): {', '.join(missing)}")
 
-    for id_field in ("run_id", "job_id"):
-        value = meta.get(id_field)
-        if value is None and id_field not in REQUIRED_META_FIELDS:
-            continue
-        if not ID_PATTERN.match(str(value)):
-            fail(
-                "invalid_meta",
-                f"meta.json '{id_field}'={value!r} must match ^[A-Za-z0-9_-]+$ "
-                "(no slashes, dots, or other path characters)",
-            )
+    if not ID_PATTERN.match(str(meta["run_id"])):
+        fail(
+            "invalid_meta",
+            f"meta.json 'run_id'={meta['run_id']!r} must match ^[A-Za-z0-9_-]+$ "
+            "(no slashes, dots, or other path characters)",
+        )
 
     for field in LIST_META_FIELDS:
         value = meta.get(field)
@@ -190,8 +186,6 @@ def save(token: str, meta: dict, body: str) -> None:
         "url", "title", "company", "country", "deadline", "application_url", "how_to_apply",
         "required_skills", "preferred_skills", "years_experience", "education",
         "languages_required", "languages_preferred")}
-    if meta.get("job_id"):
-        posting["job_id"] = meta["job_id"]
     posting["body"] = body
     try:
         result = Api(token).call("save_postings", {"run_id": meta["run_id"], "postings": [posting]})

@@ -27,7 +27,7 @@ Call `get_rules(agent: sumWriter)` and apply every rule.
 
 ## Process
 
-1. **Read the run:** `get_run(run_id)`. It returns the run, its events in order, the qualification `threshold`, run `totals`, and per job: score and whether it qualified, the CV and letter versions, the latest QA verdict, whether it was built, its application status (`open`, `applied`, `expired`, `apply_manually`) and its latest application attempt with the `blocker` note. Copy a blocker note into the summary word for word; never shorten or reword it.
+1. **Read the run:** `get_run(run_id)`. It returns the run, its events in order, the qualification `threshold`, run `totals`, and per job: score and whether it qualified, the CV and letter versions, the latest QA verdict, whether it was built, its application status (`open`, `applied`, `expired`, `apply_manually`) and its latest application attempt with the `blocker` note; and `moved_out`, the jobs the queue moved from this run to a later one. Copy a blocker note into the summary word for word; never shorten or reword it.
 2. **Compose the summary** with the structure below.
 3. **Save it and close the run:** `end_run(run_id, summary: <the markdown>, status: <completed, or interrupted when reason is interrupted or budget_hit>)`.
 
@@ -46,7 +46,7 @@ Call `get_rules(agent: sumWriter)` and apply every rule.
 
 ## Job-by-job
 
-### job-XX — <title> at <company>
+### <job_id> — <title> at <company>
 - **Score:** <X>/100 — <qualified|not qualified> (threshold <N>)
 - **CV:** ✅ written | ⏳ pending | ❌ failed
 - **Cover Letter:** ✅ written | ⏳ pending | ❌ failed
@@ -55,6 +55,9 @@ Call `get_rules(agent: sumWriter)` and apply every rule.
 - **Application:** Open (not applied) | Applied on <date> | Expired | ⚠️ Apply manually | ⏳ Form filled and verified, waiting for you to press send
 - **Why it was not sent:** <the attempt's `blocker` note, verbatim, with the application link — only for Apply manually>
 - **Notes:** <any QA concerns or errors>
+
+## Moved to a later run
+<every job in `get_run`'s `moved_out`: `<job_id> — <title> at <company> → <to_run>`. The queue moved it to that run, which worked on it; it is not counted in this run's totals. Leave the section out when `moved_out` is empty.>
 
 ## Errors & retries
 <from pipeline_events where status = 'failed' or 'retry'>
@@ -73,7 +76,7 @@ Call `get_rules(agent: sumWriter)` and apply every rule.
 
 - Be factual: take everything from `get_run`, invent nothing
 - Use ✅ / ⏳ / ⚠️ / ❌ status markers consistently
-- Order job sections by `job_id` ascending
+- Order job sections by score, highest first
 - Keep headline ≤4 sentences
 - "Next actions" must be actual slash commands (`/jobagento:...`)
 

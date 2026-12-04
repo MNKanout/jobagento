@@ -89,7 +89,7 @@ Call `get_rules(agent: jobVerifier)` and apply every rule in `feedback_md`.
   "status": "ok|failed",
   "total": <int>,
   "qualified": <int>,
-  "qualified_job_ids": ["job-01", "job-03"],
+  "qualified_job_ids": ["dataviter-forskningsradet-211026", "data-engineer-crm-eika-gruppen-291126"],
   "threshold": <the threshold save_scores returned>
 }
 ```

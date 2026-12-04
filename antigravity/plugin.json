@@ -1,7 +1,7 @@
 {
   "name": "jobagento",
   "displayName": "JobAgento",
-  "version": "0.7.3",
+  "version": "0.7.4",
   "description": "Finds jobs, tailors your CV and cover letter to each posting, fact-checks every claim, and fills application forms for you to review and send.",
   "logo": "assets/logo.png",
   "suggestedPrompts": [

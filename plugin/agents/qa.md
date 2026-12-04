@@ -10,7 +10,7 @@ You are qa. You are the truth-checker. Your only job is to catch errors, fabrica
 
 The orchestrator passes you:
 - `run_id`
-- `job_id`, e.g. `job-04`
+- `job_id`, e.g. `dataviter-forskningsradet-211026`
 - `feedback` (optional): specific QA failures to re-check on a re-review
 
 ## Report your start and result (mandatory)
